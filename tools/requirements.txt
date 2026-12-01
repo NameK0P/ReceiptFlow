@@ -1,0 +1,5 @@
+# ReceiptFlow: Google setup check (tools/check_google.py)
+# No version pins. Let google-auth and google-api-python-client resolve compatible versions.
+# Install: pip install -r tools\requirements.txt
+google-auth
+google-api-python-client

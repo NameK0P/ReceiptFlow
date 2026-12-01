@@ -1,0 +1,26 @@
+# ReceiptFlow / Modal（フェーズ1: 画像判定）の依存。
+# これは Modal のイメージ内で使う。ローカルの tools/check_google.py とは別物。
+#
+# なぜバージョンを固定しないか: Modal のイメージをビルドした時点の最新を使い、
+# 壊れたら requirements.txt に固定を足して戻す（固定は原因が分かってから）。
+# ただし transformers は Qwen2.5-VL のクラスが入る 4.49 以上が要る。
+
+# モデル（Qwen2.5-VL-7B-Instruct を bf16 で L4 に載せる）
+torch
+# Qwen2.5-VL の画像処理（qwen-vl-utils）が Qwen2VLVideoProcessor を読み込む際に要求する。
+# 無いと ImportError: ... requires the Torchvision library で ai_error になる（2026-11-04 実機）。
+torchvision
+transformers
+accelerate
+qwen-vl-utils
+
+# 画像（EXIF の回転・長辺 1600px への縮小）
+pillow
+
+# PDF（1 ページ目のテキスト抽出と、スキャン PDF の 1 ページ目画像化）
+# 1 つに絞る（pdfplumber / PyMuPDF 等は使わない。抽出と描画を同じ依存で済ませる）。
+pypdfium2
+
+# Google Sheets v4 / Drive v3（追記・移動・一覧）
+google-api-python-client
+google-auth

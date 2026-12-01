@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1400 920" role="img" aria-labelledby="title desc">
+  <title id="title">ReceiptFlow の構成</title>
+  <desc id="desc">利用者が写真をGoogleドライブに上げ、Modalが定期実行で判定・振り分け・記録・LINE通知・CSV文字列の組み立てを行い、Google Apps ScriptがLINEの返事をシートへ書き込み、CSVファイルをGoogleドライブの06_CSVへ作成する。月1回、人がCSVを弥生へ取り込む。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#5f6368"/>
+    </marker>
+    <marker id="arrowManual" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#5f6368"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: Meiryo, "Yu Gothic", sans-serif; fill: #202124; }
+    .title { font-size: 18px; font-weight: 700; fill: #202124; }
+    .node-title { font-size: 18px; font-weight: 700; }
+    .node-sub { font-size: 14px; fill: #5f6368; }
+    .body { font-size: 14px; fill: #202124; }
+    .body-muted { font-size: 14px; fill: #5f6368; }
+    .folder { font-size: 14px; fill: #174ea6; }
+    .label { font-size: 14px; fill: #3c4043; }
+    .legend { font-size: 14px; fill: #3c4043; }
+    .arrow { fill: none; stroke: #5f6368; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .manual { fill: none; stroke: #5f6368; stroke-width: 2; stroke-dasharray: 8 7; stroke-linecap: round; stroke-linejoin: round; }
+    .divider { stroke: #d7c5fb; stroke-width: 1; }
+  </style>
+
+  <rect x="0" y="0" width="1400" height="920" fill="#ffffff"/>
+
+  <text x="32" y="44" class="title">ReceiptFlow の構成</text>
+
+  <!-- 利用者 -->
+  <rect x="30" y="190" width="170" height="140" rx="10" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+  <text x="50" y="222" class="node-title" fill="#3c4043">利用者</text>
+  <text x="50" y="250" class="body">スマホ</text>
+  <text x="50" y="279" class="body">LINE は</text>
+  <text x="50" y="299" class="body">音声入力のみ</text>
+
+  <!-- Google ドライブ -->
+  <rect x="310" y="80" width="310" height="350" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="330" y="112" class="node-title" fill="#174ea6">Google ドライブ</text>
+  <text x="330" y="134" class="node-sub">写真の置き場</text>
+
+  <rect x="330" y="152" width="270" height="32" rx="7" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="344" y="173" class="folder">01_未仕分け</text>
+
+  <rect x="330" y="192" width="270" height="32" rx="7" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="344" y="213" class="folder">02_経費</text>
+
+  <rect x="330" y="232" width="270" height="32" rx="7" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="344" y="253" class="folder">03_対象外</text>
+
+  <rect x="330" y="272" width="270" height="32" rx="7" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="344" y="293" class="folder">04_不明</text>
+
+  <rect x="330" y="312" width="270" height="32" rx="7" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="344" y="333" class="folder">05_手動確認</text>
+
+  <rect x="330" y="352" width="270" height="32" rx="7" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="344" y="373" class="folder">06_CSV</text>
+
+  <!-- Modal -->
+  <rect x="750" y="100" width="290" height="280" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="770" y="132" class="node-title" fill="#5b21b6">Modal</text>
+  <text x="770" y="155" class="node-sub">クラウドで定期実行</text>
+  <text x="770" y="177" class="body" fill="#5b21b6" font-weight="700">JST 5:00 / 17:00</text>
+  <line x1="770" y1="192" x2="1020" y2="192" class="divider"/>
+  <text x="770" y="214" class="body" fill="#5b21b6" font-weight="700">役割</text>
+
+  <circle cx="776" cy="230" r="3" fill="#7c3aed"/>
+  <text x="787" y="235" class="body">AI による判定</text>
+  <circle cx="776" cy="254" r="3" fill="#7c3aed"/>
+  <text x="787" y="259" class="body">フォルダ移動</text>
+  <circle cx="776" cy="278" r="3" fill="#7c3aed"/>
+  <text x="787" y="283" class="body">シート記録</text>
+  <circle cx="776" cy="302" r="3" fill="#7c3aed"/>
+  <text x="787" y="307" class="body">LINE 通知</text>
+  <circle cx="776" cy="326" r="3" fill="#7c3aed"/>
+  <text x="787" y="331" class="body">CSV 文字列の組み立て</text>
+
+  <!-- スプレッドシート -->
+  <rect x="1140" y="130" width="230" height="210" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="1160" y="162" class="node-title" fill="#174ea6">スプレッドシート</text>
+  <text x="1160" y="189" class="body" fill="#174ea6" font-weight="700">郵便受け</text>
+
+  <rect x="1160" y="202" width="190" height="24" rx="6" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="1172" y="219" class="body">状態</text>
+  <rect x="1160" y="230" width="190" height="24" rx="6" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="1172" y="247" class="body">判定</text>
+  <rect x="1160" y="258" width="190" height="24" rx="6" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="1172" y="275" class="body">返事</text>
+  <rect x="1160" y="286" width="190" height="24" rx="6" fill="#f8fbff" stroke="#aecbfa" stroke-width="1.5"/>
+  <text x="1172" y="303" class="body">履歴</text>
+
+  <!-- LINE -->
+  <rect x="310" y="610" width="300" height="160" rx="10" fill="#e8f9ee" stroke="#06c755" stroke-width="2"/>
+  <text x="330" y="642" class="node-title" fill="#056b33">LINE 公式アカウント</text>
+  <text x="330" y="666" class="node-sub">通知と返事</text>
+  <circle cx="336" cy="691" r="3" fill="#06c755"/>
+  <text x="347" y="696" class="body">通知を送る</text>
+  <circle cx="336" cy="715" r="3" fill="#06c755"/>
+  <text x="347" y="720" class="body">返事を受け取る</text>
+
+  <!-- Google Apps Script -->
+  <rect x="750" y="610" width="300" height="160" rx="10" fill="#fff7e0" stroke="#f9ab00" stroke-width="2"/>
+  <text x="770" y="642" class="node-title" fill="#8a5a00">Google Apps Script</text>
+  <text x="770" y="666" class="node-sub">GAS</text>
+  <circle cx="776" cy="692" r="3" fill="#f9ab00"/>
+  <text x="787" y="697" class="body">LINE の受け取り</text>
+  <circle cx="776" cy="716" r="3" fill="#f9ab00"/>
+  <text x="787" y="721" class="body">シートへの書き込み</text>
+  <circle cx="776" cy="740" r="3" fill="#f9ab00"/>
+  <text x="787" y="745" class="body">CSV ファイルの作成</text>
+
+  <!-- 弥生 -->
+  <rect x="1140" y="625" width="230" height="120" rx="10" fill="#fff1e0" stroke="#ea8600" stroke-width="2"/>
+  <text x="1160" y="657" class="node-title" fill="#a04d00">弥生</text>
+  <text x="1160" y="682" class="node-sub">会計ソフト</text>
+  <text x="1160" y="710" class="body">月1回、手動で取り込み</text>
+
+  <!-- 凡例 -->
+  <rect x="30" y="818" width="380" height="78" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+  <text x="44" y="840" class="legend" font-weight="700">凡例</text>
+  <line x1="44" y1="858" x2="96" y2="858" class="arrow"/>
+  <text x="108" y="863" class="legend">実線＝自動で動く</text>
+  <line x1="44" y1="880" x2="96" y2="880" class="manual"/>
+  <text x="108" y="885" class="legend">破線＝人が行う</text>
+
+  <!-- ⑩ 月1回取り込む（手動） : 上と右の外側を通して交差を避ける -->
+  <path d="M580 80 V68 H1378 Q1390 68 1390 80 V688 Q1390 700 1378 700 H1370" class="manual" marker-end="url(#arrowManual)"/>
+  <text x="950" y="56" class="label" text-anchor="middle">⑩ 月1回取り込む（手動）</text>
+
+  <!-- ⑦ 返事を受け取る : LINE → GAS -->
+  <path d="M610 730 H750" class="arrow" marker-end="url(#arrow)"/>
+  <text x="680" y="714" class="label" text-anchor="middle">⑦ 返事を受け取る</text>
+
+  <!-- ⑦ GAS → スプレッドシート -->
+  <path d="M1050 650 H1078 Q1090 650 1090 638 V492 Q1090 480 1102 480 H1250 Q1262 480 1262 468 V340" class="arrow" marker-end="url(#arrow)"/>
+  <text x="1175" y="464" class="label" text-anchor="middle">⑦ シートへ書き込む</text>
+
+  <!-- ⑨ CSVファイルを作成 : GAS → Google ドライブ（06_CSV） -->
+  <path d="M780 610 V472 Q780 460 768 460 H502 Q490 460 490 448 V430" class="arrow" marker-end="url(#arrow)"/>
+  <text x="630" y="446" class="label" text-anchor="middle">⑨ CSVファイルを作成（06_CSV）</text>
+
+  <!-- ⑧ CSV文字列を渡す : Modal → GAS -->
+  <path d="M950 380 V610" class="arrow" marker-end="url(#arrow)"/>
+  <text x="935" y="485" class="label" text-anchor="end">⑧ CSV文字列を渡す</text>
+
+  <!-- ⑤ 1通にまとめて通知 : Modal → LINE（→ 利用者）。⑨との交差を切る -->
+  <rect x="771" y="551" width="18" height="18" fill="#ffffff"/>
+  <path d="M1000 380 V548 Q1000 560 988 560 H672 Q660 560 660 572 V648 Q660 660 648 660 H610" class="arrow" marker-end="url(#arrow)"/>
+  <text x="865" y="520" class="label" text-anchor="middle">⑤ 1通にまとめて</text>
+  <text x="865" y="538" class="label" text-anchor="middle">通知 → 利用者</text>
+
+  <!-- ⑥ 番号と使い道で返事 : 利用者 → LINE -->
+  <path d="M115 330 V678 Q115 690 127 690 H310" class="manual" marker-end="url(#arrowManual)"/>
+  <text x="220" y="674" class="label" text-anchor="middle">⑥ 番号と使い道で返事</text>
+
+  <!-- ① 写真を上げる : 利用者 → Google ドライブ -->
+  <path d="M200 250 H310" class="manual" marker-end="url(#arrowManual)"/>
+  <text x="250" y="216" class="label" text-anchor="middle">① 写真を</text>
+  <text x="250" y="234" class="label" text-anchor="middle">上げる</text>
+
+  <!-- ② 未仕分けを読む : Google ドライブ → Modal -->
+  <path d="M620 170 H750" class="arrow" marker-end="url(#arrow)"/>
+  <text x="685" y="154" class="label" text-anchor="middle">② 未仕分けを読む</text>
+
+  <!-- ③ 振り分けて移動 : Modal → Google ドライブ -->
+  <path d="M750 300 H620" class="arrow" marker-end="url(#arrow)"/>
+  <text x="685" y="284" class="label" text-anchor="middle">③ 振り分けて移動</text>
+
+  <!-- ④ 結果を記録 : Modal → スプレッドシート -->
+  <path d="M1040 250 H1140" class="arrow" marker-end="url(#arrow)"/>
+  <text x="1090" y="234" class="label" text-anchor="middle">④ 結果を記録</text>
+</svg>

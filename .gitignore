@@ -1,0 +1,33 @@
+# 秘密情報
+.env
+.env.*
+secrets/*
+!secrets/README.md
+*.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / clasp
+node_modules/
+.clasp.json
+
+# 出力・一時
+out/
+tmp/
+*.log
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 引き継ぎ書（公開リポジトリに入れない）
+handoff/
+# 公開用スナップショットの作業場所
+publish/
