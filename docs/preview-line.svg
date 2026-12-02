@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1120 680" role="img" aria-labelledby="title desc">
+  <title id="title">LINE 通知と音声入力による返信のイメージ（ダミーデータ）</title>
+  <desc id="desc">Modalが不明レシートを1通にまとめてLINE通知し、利用者が音声入力で番号と使い道を返信すると、Google Apps Scriptがシートに記録して番号と店名を復唱する受領確認を返す流れの画面イメージ。</desc>
+
+  <style>
+    text { font-family: Meiryo, "Yu Gothic", sans-serif; fill: #202124; }
+    .heading { font-size: 18px; font-weight: 700; fill: #202124; }
+    .sub { font-size: 13px; fill: #5f6368; }
+    .phone-header { font-size: 15px; font-weight: 700; fill: #ffffff; }
+    .date-pill { font-size: 12px; fill: #ffffff; }
+    .msg { font-size: 13.5px; fill: #1f2328; }
+    .msg-bold { font-size: 13.5px; font-weight: 700; fill: #1f2328; }
+    .msg-muted { font-size: 13px; fill: #4b5563; }
+    .time { font-size: 11px; fill: #334155; }
+    .card-title { font-size: 15px; font-weight: 700; fill: #174ea6; }
+    .card-body { font-size: 13.5px; fill: #3c4043; }
+    .badge { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .connector { fill: none; stroke: #94a3b8; stroke-width: 1.8; stroke-dasharray: 5 4; }
+  </style>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="1120" height="680" fill="#ffffff"/>
+
+  <!-- タイトル -->
+  <text x="32" y="38" class="heading">LINE 通知と返信のイメージ（ダミーデータ）</text>
+  <text x="32" y="60" class="sub">実際の通知文・受領確認メッセージの書式に合わせた画面イメージです</text>
+
+  <!-- スマホ本体枠 -->
+  <rect x="32" y="80" width="540" height="572" rx="22" fill="#7494c0" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- ヘッダーバー -->
+  <path d="M 54 80 L 550 80 Q 572 80 572 102 L 572 128 L 32 128 L 32 102 Q 32 80 54 80 Z" fill="#1e293b"/>
+  <text x="54" y="110" class="phone-header">ReceiptFlow 通知</text>
+  <text x="486" y="109" class="date-pill">17:12</text>
+
+  <!-- 日付ピル -->
+  <rect x="242" y="140" width="120" height="24" rx="12" fill="#475569" opacity="0.75"/>
+  <text x="302" y="156" text-anchor="middle" class="date-pill">11月4日(水)</text>
+
+  <!-- Bot アイコン 1 -->
+  <circle cx="62" cy="196" r="16" fill="#0f766e"/>
+  <text x="62" y="201" text-anchor="middle" class="badge">RF</text>
+
+  <!-- Bot 吹き出し 1（不明一覧通知） -->
+  <rect x="88" y="176" width="424" height="236" rx="14" fill="#ffffff"/>
+  <text x="104" y="200" class="msg-bold">【使い道を教えてください 2件】</text>
+
+  <text x="104" y="228" class="msg-bold">11番 コンビニABC（11月3日）548円</text>
+  <text x="104" y="250" class="msg-muted">　仕事で使うものか私用か分かりませんでした。</text>
+
+  <text x="104" y="282" class="msg-bold">12番 〇〇珈琲（11月4日）1320円</text>
+  <text x="104" y="304" class="msg-muted">　どなたとの飲食か分かると判定できます。</text>
+
+  <text x="104" y="338" class="msg">「11番 お客さんとの打ち合わせ」のように</text>
+  <text x="104" y="360" class="msg">返信してください。</text>
+  <text x="104" y="394" class="time">Modal 定期実行から自動送信</text>
+
+  <text x="520" y="408" class="time">17:05</text>
+
+  <!-- 利用者 吹き出し（音声入力） -->
+  <text x="206" y="476" class="time">既読</text>
+  <text x="204" y="491" class="time">17:12</text>
+  <rect x="242" y="430" width="310" height="66" rx="14" fill="#8de055"/>
+  <text x="258" y="456" class="msg">11番 打ち合わせのお茶代</text>
+  <text x="258" y="478" class="msg">12番 取引先との打ち合わせ</text>
+
+  <!-- Bot アイコン 2 -->
+  <circle cx="62" cy="536" r="16" fill="#0f766e"/>
+  <text x="62" y="541" text-anchor="middle" class="badge">RF</text>
+
+  <!-- Bot 吹き出し 2（GAS 受領確認） -->
+  <rect x="88" y="514" width="424" height="96" rx="14" fill="#ffffff"/>
+  <text x="104" y="540" class="msg">11 コンビニABC、12 〇〇珈琲 の分、</text>
+  <text x="104" y="562" class="msg">受け取りました。違う番号でしたら、</text>
+  <text x="104" y="584" class="msg">送り直してください</text>
+  <text x="520" y="606" class="time">17:12</text>
+
+  <!-- 接続線 -->
+  <path d="M 512 244 L 620 200" class="connector"/>
+  <path d="M 552 462 L 620 390" class="connector"/>
+  <path d="M 512 562 L 620 562" class="connector"/>
+
+  <!-- 右側：設計ポイント 1 -->
+  <rect x="620" y="116" width="468" height="148" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="638" y="132" width="24" height="24" rx="12" fill="#174ea6"/>
+  <text x="650" y="149" text-anchor="middle" class="badge">1</text>
+  <text x="672" y="150" class="card-title">不明分を 1 通にまとめて通知（Modal）</text>
+  <text x="638" y="178" class="card-body">・LINE 無料枠（月200通）に収めるため、1回1通に集約</text>
+  <text x="638" y="202" class="card-body">・番号・店名・日付・金額は機械が生成し、誤記を防止</text>
+  <text x="638" y="226" class="card-body">・3回通知して無返答なら自動で「手動確認」へ移行</text>
+  <text x="638" y="248" class="sub">　（同じ通知が延々と届かない設計）</text>
+
+  <!-- 右側：設計ポイント 2 -->
+  <rect x="620" y="302" width="468" height="142" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="638" y="318" width="24" height="24" rx="12" fill="#174ea6"/>
+  <text x="650" y="335" text-anchor="middle" class="badge">2</text>
+  <text x="672" y="336" class="card-title">音声入力前提の「番号＋使い道」形式</text>
+  <text x="638" y="364" class="card-body">・高齢の家族が操作できるよう、ボタン選択は不使用</text>
+  <text x="638" y="388" class="card-body">・「11番 …」のように「番」を必須にして誤認識を防止</text>
+  <text x="638" y="412" class="card-body">・複数件をまとめて送っても、改行・折り返しを解釈</text>
+  <text x="638" y="434" class="sub">　（「3人」「11月3日」などを番号と誤認しない）</text>
+
+  <!-- 右側：設計ポイント 3 -->
+  <rect x="620" y="482" width="468" height="142" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="638" y="498" width="24" height="24" rx="12" fill="#174ea6"/>
+  <text x="650" y="515" text-anchor="middle" class="badge">3</text>
+  <text x="672" y="516" class="card-title">シート書き込み成功後に即座に復唱（GAS）</text>
+  <text x="638" y="544" class="card-body">・Modal が停止中でも GAS が常時受け取りシートへ記録</text>
+  <text x="638" y="568" class="card-body">・番号と店名を復唱し、番号間違いにすぐ気づける</text>
+  <text x="638" y="592" class="card-body">・次回の Modal 定期実行で写真と返信を合わせて再判定</text>
+  <text x="638" y="614" class="sub">　（書けていないのに「受け取りました」は返さない）</text>
+</svg>

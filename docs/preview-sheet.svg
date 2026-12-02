@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1280 500" role="img" aria-labelledby="title desc">
+  <title id="title">スプレッドシート（receipts）の管理画面イメージ（ダミーデータ）</title>
+  <desc id="desc">ModalとGoogle Apps Scriptが共有の郵便受けとして使うスプレッドシートの画面イメージ。完了、返信あり、未返信、対象外、手動確認の5つの状態とAI所見、返信本文が表示される。</desc>
+
+  <style>
+    text { font-family: Meiryo, "Yu Gothic", sans-serif; fill: #202124; }
+    .heading { font-size: 18px; font-weight: 700; fill: #202124; }
+    .sub { font-size: 13px; fill: #5f6368; }
+    .sheet-title { font-size: 15px; font-weight: 700; fill: #188038; }
+    .col-letter { font-size: 12px; font-weight: 700; fill: #5f6368; }
+    .th { font-size: 12.5px; font-weight: 700; fill: #202124; }
+    .td { font-size: 12.5px; fill: #202124; }
+    .td-muted { font-size: 12px; fill: #5f6368; }
+    .td-num { font-size: 12.5px; fill: #202124; }
+    .pill { font-size: 11.5px; font-weight: 700; }
+    .tab-active { font-size: 12.5px; font-weight: 700; fill: #188038; }
+    .tab-hidden { font-size: 12px; fill: #80868b; }
+    .note { font-size: 12.5px; fill: #3c4043; }
+    .grid { stroke: #dadce0; stroke-width: 1; }
+  </style>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="1280" height="500" fill="#ffffff"/>
+
+  <!-- タイトル -->
+  <text x="28" y="36" class="heading">スプレッドシート「郵便受け」のイメージ（ダミーデータ）</text>
+  <text x="28" y="58" class="sub">全18列（A〜R）のうち主要な列を抜粋。1行＝1ファイルで管理し、行は削除せず「状態」で追跡します</text>
+
+  <!-- ウィンドウ枠 -->
+  <rect x="28" y="74" width="1224" height="352" rx="10" fill="#ffffff" stroke="#bdc1c6" stroke-width="1.5"/>
+
+  <!-- シートヘッダーバー -->
+  <path d="M 38 74 L 1242 74 Q 1252 74 1252 84 L 1252 114 L 28 114 L 28 84 Q 28 74 38 74 Z" fill="#f1f8f3"/>
+  <rect x="44" y="84" width="20" height="20" rx="3" fill="#188038"/>
+  <line x1="48" y1="91" x2="60" y2="91" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="48" y1="97" x2="60" y2="97" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="54" y1="87" x2="54" y2="101" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="74" y="100" class="sheet-title">経費レシート管理（receipts）</text>
+  <text x="1030" y="99" class="sub">共有：Modal（自動） / GAS（自動）</text>
+
+  <!-- 列記号行 -->
+  <rect x="28" y="114" width="1224" height="24" fill="#f8f9fa"/>
+  <!-- 行ヘッダー行 -->
+  <rect x="28" y="138" width="1224" height="30" fill="#eef2f6"/>
+
+  <!-- 縦グリッド線（列境界: 28, 72, 198, 294, 376, 578, 654, 744, 868, 956, 1252） -->
+  <line x1="72" y1="114" x2="72" y2="388" class="grid"/>
+  <line x1="198" y1="114" x2="198" y2="388" class="grid"/>
+  <line x1="294" y1="114" x2="294" y2="388" class="grid"/>
+  <line x1="376" y1="114" x2="376" y2="388" class="grid"/>
+  <line x1="578" y1="114" x2="578" y2="388" class="grid"/>
+  <line x1="654" y1="114" x2="654" y2="388" class="grid"/>
+  <line x1="744" y1="114" x2="744" y2="388" class="grid"/>
+  <line x1="868" y1="114" x2="868" y2="388" class="grid"/>
+  <line x1="956" y1="114" x2="956" y2="388" class="grid"/>
+
+  <!-- 横グリッド線 -->
+  <line x1="28" y1="114" x2="1252" y2="114" class="grid"/>
+  <line x1="28" y1="138" x2="1252" y2="138" class="grid"/>
+  <line x1="28" y1="168" x2="1252" y2="168" class="grid"/>
+  <line x1="28" y1="212" x2="1252" y2="212" class="grid"/>
+  <line x1="28" y1="256" x2="1252" y2="256" class="grid"/>
+  <line x1="28" y1="300" x2="1252" y2="300" class="grid"/>
+  <line x1="28" y1="344" x2="1252" y2="344" class="grid"/>
+  <line x1="28" y1="388" x2="1252" y2="388" class="grid"/>
+
+  <!-- 列記号 -->
+  <text x="50" y="131" text-anchor="middle" class="col-letter">A</text>
+  <text x="135" y="131" text-anchor="middle" class="col-letter">C</text>
+  <text x="246" y="131" text-anchor="middle" class="col-letter">E</text>
+  <text x="335" y="131" text-anchor="middle" class="col-letter">F</text>
+  <text x="477" y="131" text-anchor="middle" class="col-letter">G</text>
+  <text x="616" y="131" text-anchor="middle" class="col-letter">H</text>
+  <text x="699" y="131" text-anchor="middle" class="col-letter">I</text>
+  <text x="806" y="131" text-anchor="middle" class="col-letter">J</text>
+  <text x="912" y="131" text-anchor="middle" class="col-letter">K</text>
+  <text x="1104" y="131" text-anchor="middle" class="col-letter">L</text>
+
+  <!-- ヘッダー名 -->
+  <text x="50" y="158" text-anchor="middle" class="th">ID</text>
+  <text x="82" y="158" class="th">ファイル名</text>
+  <text x="246" y="158" text-anchor="middle" class="th">状態</text>
+  <text x="335" y="158" text-anchor="middle" class="th">判定</text>
+  <text x="386" y="158" class="th">AI所見</text>
+  <text x="644" y="158" text-anchor="end" class="th">金額</text>
+  <text x="664" y="158" class="th">取引日</text>
+  <text x="754" y="158" class="th">取引先</text>
+  <text x="878" y="158" class="th">勘定科目</text>
+  <text x="966" y="158" class="th">返信本文（GAS が記録）</text>
+
+  <!-- 行1: 完了 -->
+  <text x="50" y="195" text-anchor="middle" class="td">10</text>
+  <text x="82" y="195" class="td-muted">IMG_2230.jpg</text>
+  <rect x="212" y="179" width="68" height="22" rx="11" fill="#e6f4ea"/>
+  <text x="246" y="194" text-anchor="middle" class="pill" fill="#137333">完了</text>
+  <text x="335" y="195" text-anchor="middle" class="td">経費</text>
+  <text x="386" y="195" class="td">事務用品の購入を確認</text>
+  <text x="644" y="195" text-anchor="end" class="td-num">1,280</text>
+  <text x="664" y="195" class="td-muted">2026-11-02</text>
+  <text x="754" y="195" class="td">〇〇文具店</text>
+  <text x="878" y="195" class="td">消耗品費</text>
+  <text x="966" y="195" class="td-muted">（自動確定のため返信なし）</text>
+
+  <!-- 行2: 返信あり -->
+  <text x="50" y="239" text-anchor="middle" class="td">11</text>
+  <text x="82" y="239" class="td-muted">IMG_2231.jpg</text>
+  <rect x="208" y="223" width="76" height="22" rx="11" fill="#e8f0fe"/>
+  <text x="246" y="238" text-anchor="middle" class="pill" fill="#1967d2">返信あり</text>
+  <text x="335" y="239" text-anchor="middle" class="td">不明</text>
+  <text x="386" y="239" class="td">仕事用か私用か判断不可</text>
+  <text x="644" y="239" text-anchor="end" class="td-num">548</text>
+  <text x="664" y="239" class="td-muted">2026-11-03</text>
+  <text x="754" y="239" class="td">コンビニABC</text>
+  <text x="878" y="239" class="td-muted">—</text>
+  <text x="966" y="239" class="td">11番 打ち合わせのお茶代</text>
+
+  <!-- 行3: 未返信 -->
+  <text x="50" y="283" text-anchor="middle" class="td">12</text>
+  <text x="82" y="283" class="td-muted">IMG_2232.jpg</text>
+  <rect x="212" y="267" width="68" height="22" rx="11" fill="#fef7e0"/>
+  <text x="246" y="282" text-anchor="middle" class="pill" fill="#b06000">未返信</text>
+  <text x="335" y="283" text-anchor="middle" class="td">不明</text>
+  <text x="386" y="283" class="td">同席者・用途の情報が不足</text>
+  <text x="644" y="283" text-anchor="end" class="td-num">1,320</text>
+  <text x="664" y="283" class="td-muted">2026-11-04</text>
+  <text x="754" y="283" class="td">〇〇珈琲</text>
+  <text x="878" y="283" class="td-muted">—</text>
+  <text x="966" y="283" class="td-muted">（LINE通知済み・返信待ち）</text>
+
+  <!-- 行4: 対象外 -->
+  <text x="50" y="327" text-anchor="middle" class="td">13</text>
+  <text x="82" y="327" class="td-muted">IMG_2233.jpg</text>
+  <rect x="212" y="311" width="68" height="22" rx="11" fill="#f1f3f4"/>
+  <text x="246" y="326" text-anchor="middle" class="pill" fill="#5f6368">対象外</text>
+  <text x="335" y="327" text-anchor="middle" class="td">対象外</text>
+  <text x="386" y="327" class="td">日用品・私用の買い物を確認</text>
+  <text x="644" y="327" text-anchor="end" class="td-num">2,140</text>
+  <text x="664" y="327" class="td-muted">2026-11-04</text>
+  <text x="754" y="327" class="td">〇〇スーパー</text>
+  <text x="878" y="327" class="td-muted">—</text>
+  <text x="966" y="327" class="td">13番 家の日用品</text>
+
+  <!-- 行5: 手動確認 -->
+  <text x="50" y="371" text-anchor="middle" class="td">14</text>
+  <text x="82" y="371" class="td-muted">IMG_2234.jpg</text>
+  <rect x="208" y="355" width="76" height="22" rx="11" fill="#fce8e6"/>
+  <text x="246" y="370" text-anchor="middle" class="pill" fill="#c5221f">手動確認</text>
+  <text x="335" y="371" text-anchor="middle" class="td">不明</text>
+  <text x="386" y="371" class="td">印字がかすれ金額の読取不可</text>
+  <text x="644" y="371" text-anchor="end" class="td-muted">—</text>
+  <text x="664" y="371" class="td-muted">2026-11-04</text>
+  <text x="754" y="371" class="td-muted">（読取不可）</text>
+  <text x="878" y="371" class="td-muted">—</text>
+  <text x="966" y="371" class="td-muted">（3回通知後に自動で手動確認へ）</text>
+
+  <!-- 下部タブバー -->
+  <path d="M 28 388 L 1252 388 L 1252 416 Q 1252 426 1242 426 L 38 426 Q 28 426 28 416 Z" fill="#f8f9fa"/>
+  <rect x="44" y="392" width="96" height="28" rx="4" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <text x="92" y="411" text-anchor="middle" class="tab-active">receipts</text>
+  <text x="164" y="411" class="tab-hidden">_meta（非表示：月内採番）</text>
+  <text x="348" y="411" class="tab-hidden">_log（非表示：監査ログ）</text>
+
+  <!-- 下部注記 -->
+  <text x="28" y="456" class="note">・Modal と GAS はこのシートを共有の「郵便受け」として使い、書き込み列を分離して競合を防いでいます。</text>
+  <text x="28" y="478" class="note">・「完了」になった行をもとに、月末〜月次で弥生会計形式（CP932）の CSV を 06_CSV フォルダへ自動出力します。</text>
+</svg>
